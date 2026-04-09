@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function aplanar(arr) {
+            return arr.reduce((acum, elemento) => {
+                if (Array.isArray(elemento)) {
+                    return acum.concat(aplanar(elemento));
+                } else {
+                    return acum.concat(elemento);
+                }
+            }, []);
+        }
+        console.log(aplanar([1, [2, [3, [4]]]]));
+        console.log(aplanar([[1, 2], [3, [4, 5]]]));
+        function aplanarV2(arr) {
+            return arr.reduce((acum, el) =>
+                Array.isArray(el) ? [...acum, ...aplanarV2(el)] : [...acum, el]
+                , []);
+        }
+        console.log(aplanarV2([1, [2, [3, [4]]]]));
+        console.log(aplanarV2([[1, 2], [3, [4, 5]]]));
+    </script>
+</body>
+
+</html>
